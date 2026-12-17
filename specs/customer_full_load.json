@@ -1,0 +1,17 @@
+{
+  "spec_version": "1.0",
+  "pipeline": {
+    "name": "customer_full_load",
+    "template": "full_load",
+    "owner": "data-platform"
+  },
+  "source": {
+    "object": "src_customer",
+    "columns": [
+      {"name": "id", "type": "integer"},
+      {"name": "name", "type": "text"}
+    ]
+  },
+  "target": {"object": "tgt_customer_snapshot", "key": ["id"]},
+  "quality": [{"rule": "not_null", "column": "id"}]
+}

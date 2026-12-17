@@ -1,0 +1,10 @@
+{
+  "spec_version": "1.0",
+  "pipeline": {"name": "bad name!", "template": "incremental_load"},
+  "source": {
+    "object": "src_customer",
+    "columns": [{"name": "id", "type": "integer"}]
+  },
+  "target": {"object": "tgt_customer", "key": ["customer_id"]},
+  "incremental": {"watermark_column": "modified_date"}
+}

@@ -1,0 +1,23 @@
+{
+  "spec_version": "1.0",
+  "pipeline": {
+    "name": "customer_incremental",
+    "template": "incremental_load",
+    "owner": "data-platform"
+  },
+  "source": {
+    "object": "src_customer",
+    "columns": [
+      {"name": "id", "type": "integer"},
+      {"name": "name", "type": "text"},
+      {"name": "email", "type": "text"},
+      {"name": "modified_date", "type": "text"}
+    ]
+  },
+  "target": {"object": "tgt_customer", "key": ["id"]},
+  "incremental": {"watermark_column": "modified_date"},
+  "quality": [
+    {"rule": "not_null", "column": "id"},
+    {"rule": "unique", "column": "id"}
+  ]
+}
